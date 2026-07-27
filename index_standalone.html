@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tasty Chicken Centre | Fresh, Wholesale & Retail Chicken in Chikkamagaluru</title>
+  <meta name="description" content="New Tasty Chicken Centre by Mohammed. Nihal - 100% Halal Certified Fresh Chicken. Wholesale & Retail in Chikkamagaluru. Free Home Delivery! Call/WhatsApp 9380888568.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons & React Scripts -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --color-brand-red: #C62828;
+      --color-brand-red-hover: #B71C1C;
+      --color-brand-red-light: #FFEBEE;
+      --color-navy: #0D47A1;
+      --color-navy-hover: #0A387E;
+      --color-navy-light: #E3F2FD;
+      --color-green: #2E7D32;
+      --color-green-light: #E8F5E9;
+      --color-amber: #FF9800;
+      --color-amber-light: #FFF8E1;
+      --color-bg: #F8FAF9;
+      --color-card-bg: #FFFFFF;
+      --color-text-main: #0F172A;
+      --color-text-muted: #64748B;
+      --color-border: #E2E8F0;
+      --font-heading: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.04);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.06);
+      --shadow-lg: 0 16px 36px rgba(0,0,0,0.12);
+      --shadow-color: 0 12px 28px rgba(198, 40, 40, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text-main);
+      line-height: 1.6;
+      padding-bottom: 70px;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
+    h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.2; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: var(--font-body); }
+    img { max-width: 100%; display: block; }
+    
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    .section { padding: 4.5rem 0; }
+    .section-title-wrap { text-align: center; margin-bottom: 3.5rem; }
+    .section-subtitle {
+      display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--color-brand-red); background: var(--color-brand-red-light);
+      padding: 0.35rem 1rem; border-radius: var(--radius-full); margin-bottom: 1rem;
+    }
+    .section-title { font-size: 2.25rem; font-weight: 800; }
+    .section-desc { color: var(--color-text-muted); font-size: 1.1rem; max-width: 600px; margin: 0.75rem auto 0; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+      padding: 0.875rem 1.75rem; font-weight: 700; font-size: 1rem; border-radius: var(--radius-full);
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .btn-primary { background: var(--color-brand-red); color: #FFF; box-shadow: var(--shadow-color); }
+    .btn-primary:hover { background: var(--color-brand-red-hover); transform: translateY(-2px); }
+    .btn-whatsapp { background: #25D366; color: #FFF; box-shadow: 0 8px 20px rgba(37,211,102,0.25); }
+    .btn-whatsapp:hover { background: #20BA5A; transform: translateY(-2px); }
+    .btn-secondary { background: var(--color-navy); color: #FFF; }
+    .btn-secondary:hover { background: var(--color-navy-hover); transform: translateY(-2px); }
+    .btn-outline { border: 2px solid var(--color-border); color: var(--color-text-main); }
+    .btn-outline:hover { border-color: var(--color-brand-red); color: var(--color-brand-red); background: var(--color-brand-red-light); }
+    
+    .w-full { width: 100%; }
+    .halal-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--color-green-light); color: var(--color-green); padding: 0.4rem 0.85rem; border-radius: var(--radius-full); font-weight: 700; font-size: 0.875rem; border: 1px solid rgba(46,125,50,0.2); }
+    .delivery-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--color-amber-light); color: #D97706; padding: 0.4rem 0.85rem; border-radius: var(--radius-full); font-weight: 700; font-size: 0.875rem; border: 1px solid rgba(217,119,6,0.2); }
+
+    /* Header */
+    .navbar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); padding: 0.85rem 0; }
+    .nav-container { display: flex; align-items: center; justify-content: space-between; }
+    .brand-logo { display: flex; align-items: center; gap: 0.65rem; }
+    .brand-icon { width: 44px; height: 44px; background: var(--color-brand-red-light); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; border: 1px solid rgba(198,40,40,0.2); }
+    .brand-title { font-family: var(--font-heading); font-weight: 800; font-size: 1.15rem; color: var(--color-brand-red); line-height: 1.1; }
+    .brand-subtitle { font-family: var(--font-heading); font-weight: 700; font-size: 0.75rem; color: var(--color-navy); letter-spacing: 0.05em; }
+    .nav-links { display: none; gap: 1.75rem; }
+    @media (min-width: 992px) { .nav-links { display: flex; } }
+    .nav-link { font-weight: 600; font-size: 0.95rem; }
+    .nav-link:hover { color: var(--color-brand-red); }
+
+    /* Hero */
+    .hero { padding: 3.5rem 0 4.5rem; background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg) 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; }
+    @media (min-width: 992px) { .hero-grid { grid-template-columns: 1.1fr 0.9fr; } }
+    .hero-title { font-size: 2.5rem; font-weight: 800; margin: 1rem 0; }
+    @media (min-width: 768px) { .hero-title { font-size: 3.25rem; } }
+    .hero-desc { font-size: 1.15rem; color: var(--color-text-muted); margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+    .hero-img-wrap { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+    .hero-img { width: 100%; height: 420px; object-fit: cover; }
+
+    /* Products */
+    .products-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 768px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 992px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+    .product-card { background: #FFF; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+    .product-img { width: 100%; height: 220px; object-fit: cover; }
+    .product-body { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+    .product-name { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .product-desc { font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 1.25rem; }
+
+    /* Quality */
+    .quality-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 576px) { .quality-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 992px) { .quality-grid { grid-template-columns: repeat(4, 1fr); } }
+    .q-card { background: #FFF; padding: 1.75rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); text-align: center; }
+
+    /* Location */
+    .loc-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
+    @media (min-width: 992px) { .loc-grid { grid-template-columns: 1fr 1fr; } }
+    .loc-card { background: #FFF; padding: 2rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); box-shadow: var(--shadow-md); }
+    .loc-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
+
+    /* Modal */
+    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15,23,42,0.65); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 1.25rem; }
+    .modal-box { background: #FFF; border-radius: var(--radius-lg); width: 100%; max-width: 500px; padding: 1.75rem; box-shadow: var(--shadow-lg); }
+
+    /* Footer */
+    footer { background: #0F172A; color: #94A3B8; padding: 4rem 0 2rem; border-top: 4px solid var(--color-brand-red); margin-top: 4rem; }
+
+    /* Mobile Bar */
+    .mobile-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #FFF; border-top: 1px solid var(--color-border); display: flex; justify-content: space-around; padding: 0.6rem 0; z-index: 900; }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+    .m-item { display: flex; flex-direction: column; align-items: center; font-size: 0.75rem; font-weight: 700; color: var(--color-text-main); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function App() {
+      const [modalOpen, setModalOpen] = useState(false);
+      const [selectedProduct, setSelectedProduct] = useState('Fresh Chicken Curry Cut');
+      const [prep, setPrep] = useState('Skinless Cut');
+      const [qty, setQty] = useState('1 kg');
+      const [address, setAddress] = useState('');
+
+      const openModal = (prodName) => {
+        if (prodName) setSelectedProduct(prodName);
+        setModalOpen(true);
+      };
+
+      const handleWhatsAppSubmit = (e) => {
+        e.preventDefault();
+        let msg = `*NEW ORDER - NEW TASTY CHICKEN CENTRE*\n\n`;
+        msg += `🍗 *Item*: ${selectedProduct}\n`;
+        msg += `🔪 *Cut Preference*: ${prep}\n`;
+        msg += `⚖️ *Quantity*: ${qty}\n`;
+        if (address) msg += `📍 *Delivery Address*: ${address}\n`;
+        msg += `\n_Free Home Delivery requested in Chikkamagaluru._`;
+        window.open(`https://wa.me/919380888568?text=${encodeURIComponent(msg)}`, '_blank');
+      };
+
+      return (
+        <div>
+          {/* Header */}
+          <header className="navbar">
+            <div className="container nav-container">
+              <div className="brand-logo">
+                <div className="brand-icon">🍗</div>
+                <div>
+                  <div className="brand-title">NEW TASTY</div>
+                  <div className="brand-subtitle">CHICKEN CENTRE</div>
+                </div>
+              </div>
+              
+              <div className="halal-badge">
+                ✓ 100% Halal
+              </div>
+
+              <nav className="nav-links">
+                <a href="#home" className="nav-link">Home</a>
+                <a href="#about" className="nav-link">About Us</a>
+                <a href="#products" className="nav-link">Products</a>
+                <a href="#contact" className="nav-link">Location</a>
+              </nav>
+
+              <button onClick={() => openModal()} className="btn btn-primary">
+                Order Now
+              </button>
+            </div>
+          </header>
+
+          {/* Hero */}
+          <section id="home" className="hero">
+            <div className="container hero-grid">
+              <div>
+                <div style={{display:'flex', gap:'0.5rem', marginBottom:'1rem'}}>
+                  <span className="halal-badge">100% Halal Certified</span>
+                  <span className="delivery-badge">Free Home Delivery</span>
+                </div>
+                <h1 className="hero-title">
+                  Fresh, Hygienic & Premium Quality Chicken in <span style={{color: 'var(--color-brand-red)'}}>Chikkamagaluru</span>
+                </h1>
+                <p className="hero-desc">
+                  Welcome to <strong>New Tasty Chicken Centre</strong>. Wholesale & Retail fresh chicken delivered daily to your home, hotel, or catering event.
+                </p>
+
+                <div className="hero-actions">
+                  <button onClick={() => openModal()} className="btn btn-whatsapp">
+                    💬 Order on WhatsApp
+                  </button>
+                  <a href="tel:9380888568" className="btn btn-secondary">
+                    📞 Call 9380888568
+                  </a>
+                </div>
+
+                <p style={{fontSize:'0.9rem', color:'var(--color-text-muted)'}}>
+                  Proprietor: <strong>Mohammed. Nihal</strong> • Address: <strong>Uppalli Circle, Chikkamagaluru</strong>
+                </p>
+              </div>
+
+              <div className="hero-img-wrap">
+                <img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=900&q=80" alt="Fresh Raw Chicken" className="hero-img" />
+              </div>
+            </div>
+          </section>
+
+          {/* Products */}
+          <section id="products" className="section container">
+            <div className="section-title-wrap">
+              <span className="section-subtitle">Our Products</span>
+              <h2 className="section-title">Fresh Chicken Cuts & Wholesale</h2>
+            </div>
+
+            <div className="products-grid">
+              <div className="product-card">
+                <img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=700&q=80" className="product-img" alt="Curry Cut" />
+                <div className="product-body">
+                  <h3 className="product-name">Fresh Chicken Curry Cut</h3>
+                  <p className="product-desc">Tender pieces ideal for curries & gravies. Skinless or with skin.</p>
+                  <button onClick={() => openModal('Fresh Chicken Curry Cut')} className="btn btn-whatsapp w-full">Order via WhatsApp</button>
+                </div>
+              </div>
+
+              <div className="product-card">
+                <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=700&q=80" className="product-img" alt="Boneless" />
+                <div className="product-body">
+                  <h3 className="product-name">Boneless Chicken Cubes</h3>
+                  <p className="product-desc">100% pure breast & thigh boneless cubes for fry, tikka & kebabs.</p>
+                  <button onClick={() => openModal('Boneless Chicken Cubes')} className="btn btn-whatsapp w-full">Order via WhatsApp</button>
+                </div>
+              </div>
+
+              <div className="product-card">
+                <img src="https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=700&q=80" className="product-img" alt="Whole" />
+                <div className="product-body">
+                  <h3 className="product-name">Cleaned Whole Chicken</h3>
+                  <p className="product-desc">Full dressed whole chicken washed and prepped for roast or custom cuts.</p>
+                  <button onClick={() => openModal('Cleaned Whole Chicken')} className="btn btn-whatsapp w-full">Order via WhatsApp</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Quality */}
+          <section className="section" style={{background:'#FFF'}}>
+            <div className="container">
+              <div className="section-title-wrap">
+                <span className="section-subtitle">Why Choose Us</span>
+                <h2 className="section-title">Fresh • Clean • Quality • Convenient</h2>
+              </div>
+
+              <div className="quality-grid">
+                <div className="q-card">
+                  <h3 style={{marginBottom:'0.5rem'}}>Daily Fresh Stock</h3>
+                  <p style={{fontSize:'0.9rem', color:'var(--color-text-muted)'}}>Procured fresh every morning for tender quality meat.</p>
+                </div>
+                <div className="q-card">
+                  <h3 style={{marginBottom:'0.5rem'}}>100% Halal</h3>
+                  <p style={{fontSize:'0.9rem', color:'var(--color-text-muted)'}}>Processed in strict adherence to Halal standards.</p>
+                </div>
+                <div className="q-card">
+                  <h3 style={{marginBottom:'0.5rem'}}>Wholesale & Retail</h3>
+                  <p style={{fontSize:'0.9rem', color:'var(--color-text-muted)'}}>Supplying daily households and hotel/catering orders.</p>
+                </div>
+                <div className="q-card">
+                  <h3 style={{marginBottom:'0.5rem'}}>Free Home Delivery</h3>
+                  <p style={{fontSize:'0.9rem', color:'var(--color-text-muted)'}}>Fast doorstep delivery across Chikkamagaluru.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Location */}
+          <section id="contact" className="section container">
+            <div className="section-title-wrap">
+              <span className="section-subtitle">Visit Us</span>
+              <h2 className="section-title">Location & Contact</h2>
+            </div>
+
+            <div className="loc-grid">
+              <div className="loc-card">
+                <h3 style={{color:'var(--color-brand-red)', fontSize:'1.4rem', marginBottom:'1.5rem'}}>New Tasty Chicken Centre</h3>
+                
+                <div className="loc-item">
+                  <span>👤</span>
+                  <div>
+                    <strong>Proprietor</strong>
+                    <div>Mohammed. Nihal</div>
+                  </div>
+                </div>
+
+                <div className="loc-item">
+                  <span>📞</span>
+                  <div>
+                    <strong>Phone / WhatsApp</strong>
+                    <div>9380888568</div>
+                  </div>
+                </div>
+
+                <div className="loc-item">
+                  <span>📍</span>
+                  <div>
+                    <strong>Shop Address</strong>
+                    <div>Uppalli Circle, Chikkamagaluru - 577101</div>
+                  </div>
+                </div>
+
+                <div style={{display:'flex', flexDirection:'column', gap:'0.75rem', marginTop:'1.5rem'}}>
+                  <a href="tel:9380888568" className="btn btn-primary">Call: 9380888568</a>
+                  <a href="https://wa.me/919380888568" target="_blank" className="btn btn-whatsapp">WhatsApp Us</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Uppalli+Circle,+Chikkamagaluru-+577101" target="_blank" className="btn btn-secondary">Get Directions</a>
+                </div>
+              </div>
+
+              <div style={{borderRadius:'var(--radius-md)', overflow:'hidden', minHeight:'360px', border:'1px solid var(--color-border)'}}>
+                <iframe src="https://maps.google.com/maps?q=Uppalli+Circle,+Chikkamagaluru-+577101&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style={{border:0, minHeight:'360px'}} loading="lazy"></iframe>
+              </div>
+            </div>
+          </section>
+
+          {/* Footer */}
+          <footer>
+            <div className="container" style={{textAlign:'center'}}>
+              <h3 style={{color:'#FFF', marginBottom:'0.5rem'}}>NEW TASTY CHICKEN CENTRE</h3>
+              <p>Uppalli Circle, Chikkamagaluru - 577101 | Contact: Mohammed. Nihal (9380888568)</p>
+              <p style={{marginTop:'1.5rem', fontSize:'0.85rem'}}>© {new Date().getFullYear()} New Tasty Chicken Centre. All rights reserved.</p>
+            </div>
+          </footer>
+
+          {/* Mobile Bar */}
+          <div className="mobile-bar">
+            <a href="tel:9380888568" className="m-item" style={{color:'var(--color-brand-red)'}}>📞 Call</a>
+            <button onClick={() => openModal()} className="m-item" style={{color:'var(--color-navy)'}}>🛍️ Order</button>
+            <a href="https://wa.me/919380888568" target="_blank" className="m-item" style={{color:'#25D366'}}>💬 WhatsApp</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Uppalli+Circle,+Chikkamagaluru-+577101" target="_blank" className="m-item" style={{color:'#2563EB'}}>📍 Map</a>
+          </div>
+
+          {/* Order Modal */}
+          {modalOpen && (
+            <div className="modal-overlay">
+              <div className="modal-box">
+                <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'1.25rem'}}>
+                  <h3>Quick Order via WhatsApp</h3>
+                  <button onClick={() => setModalOpen(false)} style={{fontSize:'1.25rem'}}>✕</button>
+                </div>
+                
+                <form onSubmit={handleWhatsAppSubmit} style={{display:'flex', flexDirection:'column', gap:'1rem'}}>
+                  <div>
+                    <label style={{display:'block', fontWeight:700, fontSize:'0.85rem', marginBottom:'0.3rem'}}>Chicken Cut Item</label>
+                    <select value={selectedProduct} onChange={(e) => setSelectedProduct(e.target.value)} style={{width:'100%', padding:'0.75rem', borderRadius:'6px', border:'1px solid #CBD5E1'}}>
+                      <option value="Fresh Chicken Curry Cut">Fresh Chicken Curry Cut</option>
+                      <option value="Boneless Chicken Cubes">Boneless Chicken Cubes</option>
+                      <option value="Cleaned Whole Chicken">Cleaned Whole Chicken</option>
+                      <option value="Fresh Leg Quarters & Drumsticks">Fresh Leg Quarters & Drumsticks</option>
+                      <option value="Wholesale Bulk Supply">Wholesale Bulk Supply (Hotels / Events)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label style={{display:'block', fontWeight:700, fontSize:'0.85rem', marginBottom:'0.3rem'}}>Prep Type</label>
+                    <select value={prep} onChange={(e) => setPrep(e.target.value)} style={{width:'100%', padding:'0.75rem', borderRadius:'6px', border:'1px solid #CBD5E1'}}>
+                      <option value="Skinless Cut">Skinless Cut</option>
+                      <option value="With Skin Cut">With Skin Cut</option>
+                      <option value="Biryani Cut">Biryani Cut</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label style={{display:'block', fontWeight:700, fontSize:'0.85rem', marginBottom:'0.3rem'}}>Quantity (Kg)</label>
+                    <select value={qty} onChange={(e) => setQty(e.target.value)} style={{width:'100%', padding:'0.75rem', borderRadius:'6px', border:'1px solid #CBD5E1'}}>
+                      <option value="1 kg">1 kg</option>
+                      <option value="2 kg">2 kg</option>
+                      <option value="3 kg">3 kg</option>
+                      <option value="5 kg">5 kg (Wholesale)</option>
+                      <option value="10 kg+">10 kg+ (Bulk Catering)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label style={{display:'block', fontWeight:700, fontSize:'0.85rem', marginBottom:'0.3rem'}}>Delivery Address</label>
+                    <input type="text" placeholder="e.g. Uppalli, H.K. Road" value={address} onChange={(e) => setAddress(e.target.value)} style={{width:'100%', padding:'0.75rem', borderRadius:'6px', border:'1px solid #CBD5E1'}} />
+                  </div>
+
+                  <button type="submit" className="btn btn-whatsapp" style={{marginTop:'0.5rem', width:'100%'}}>
+                    Send Order to 9380888568
+                  </button>
+                </form>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
